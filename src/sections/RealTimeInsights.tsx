@@ -49,7 +49,7 @@ function MachineCard({ machine, index }: { machine: MachineData; index: number }
         temperature: prev.status === 'running' ? prev.temperature + (Math.random() - 0.5) * 1.5 : prev.temperature,
         efficiency: prev.status === 'running' ? Math.min(100, Math.max(0, prev.efficiency + (Math.random() - 0.5) * 0.5)) : prev.efficiency,
       }));
-    }, 3000); // Increased from 2s to 3s
+    }, 5000);
 
     return () => clearInterval(interval);
   }, [isInView]);
@@ -80,7 +80,7 @@ function MachineCard({ machine, index }: { machine: MachineData; index: number }
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className={`w-3 h-3 rounded-full ${statusColors[data.status]} animate-pulse`} />
+            <div className={`w-3 h-3 rounded-full ${statusColors[data.status]}`} />
             <div>
               <h4 className="text-white font-semibold text-sm">{data.name}</h4>
               <span className="text-xs text-white/50">{data.id}</span>
@@ -168,7 +168,7 @@ function LiveChart() {
   const [dataPoints, setDataPoints] = useState<number[]>([65, 68, 72, 70, 75, 78, 82, 80, 85, 88]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const chartRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(chartRef, { once: true, margin: "0px" });
+  const isInView = useInView(chartRef, { amount: 0.1 });
 
   useEffect(() => {
     // Only update data when in view
@@ -179,14 +179,14 @@ function LiveChart() {
         const newValue = prev[prev.length - 1] + (Math.random() - 0.5) * 5;
         return [...prev.slice(1), Math.max(50, Math.min(100, newValue))];
       });
-    }, 2000); // Increased from 1.5s to 2s
+    }, 5000);
 
     return () => clearInterval(interval);
   }, [isInView]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !isInView) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -243,7 +243,7 @@ function LiveChart() {
       ctx.fillStyle = '#00d4ff';
       ctx.fill();
     });
-  }, [dataPoints]);
+  }, [dataPoints, isInView]);
 
   return (
     <div ref={chartRef} className="relative h-32">
@@ -350,7 +350,7 @@ export default function RealTimeInsights() {
               <p className="text-sm text-white/50">Real-time performance tracking</p>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="w-2 h-2 rounded-full bg-emerald-500" />
               <span className="text-xs text-emerald-400">Live</span>
             </div>
           </div>

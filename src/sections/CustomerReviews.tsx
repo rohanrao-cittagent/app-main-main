@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { Star, Quote, ChevronLeft, ChevronRight, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -63,9 +63,9 @@ function ReviewCard({ review }: { review: typeof reviews[0] }) {
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.5 }}
-      className="h-full"
+      className="h-full will-change-transform"
     >
-      <div className="relative h-full glass-enhanced rounded-3xl p-8 lg:p-10 border border-white/10 hover:border-cyan-400/30 transition-all duration-500">
+      <div className="relative h-full glass-enhanced rounded-3xl p-8 lg:p-10 border border-white/10 hover:border-cyan-400/30 transition-[border-color] duration-300">
         {/* Quote Icon */}
         <div className="absolute top-6 right-6 w-12 h-12 rounded-full bg-gradient-to-br from-cyan-500/20 to-blue-600/20 flex items-center justify-center">
           <Quote className="w-6 h-6 text-cyan-400" />
@@ -113,6 +113,26 @@ export default function CustomerReviews() {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
   const [currentIndex, setCurrentIndex] = useState(0);
+  const autoplayRef = useRef<NodeJS.Timeout | null>(null);
+
+  const startAutoplay = () => {
+    stopAutoplay();
+    autoplayRef.current = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % reviews.length);
+    }, 8000);
+  };
+
+  const stopAutoplay = () => {
+    if (autoplayRef.current) {
+      clearInterval(autoplayRef.current);
+      autoplayRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    startAutoplay();
+    return () => stopAutoplay();
+  }, []);
 
   const nextReview = () => {
     setCurrentIndex((prev) => (prev + 1) % reviews.length);

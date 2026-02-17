@@ -52,7 +52,7 @@ export default function FactoryOps() {
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6"
           >
             From Individual Assets to Entire Assembly Lines —<br />
@@ -75,8 +75,8 @@ export default function FactoryOps() {
           <div className="absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 hidden md:block overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/20 via-purple-500/20 to-emerald-500/20" />
             <motion.div
-              className="absolute top-0 left-0 right-0 bg-gradient-to-b from-cyan-400 via-purple-400 to-emerald-400"
-              style={{ height: lineHeight }}
+              className="absolute top-0 left-0 right-0 bg-gradient-to-b from-cyan-400 via-purple-400 to-emerald-400 origin-top"
+              style={{ scaleY: lineHeight }}
             />
           </div>
 
@@ -87,7 +87,7 @@ export default function FactoryOps() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.3, delay: index * 0.1 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: index * 0.1 }}
                 className={`relative flex flex-col md:flex-row items-center gap-8 ${index % 2 === 0 ? "md:flex-row-reverse" : ""
                   }`}
               >
@@ -95,7 +95,7 @@ export default function FactoryOps() {
                 <div
                   className="absolute left-1/2 -translate-x-1/2 w-8 h-8 rounded-full z-10 hidden md:block"
                   style={{
-                    boxShadow: `0 0 20px 5px ${step.glowColor}`,
+                    boxShadow: `0 0 12px 2px ${step.glowColor}`,
                   }}
                 >
                   <div className={`w-full h-full rounded-full bg-gradient-to-br ${step.gradient} border-2 border-white/20`} />
@@ -108,7 +108,7 @@ export default function FactoryOps() {
                       }`}
                   >
 
-                    <div className="relative p-6 rounded-2xl bg-[#020c1b] backdrop-blur">
+                    <div className="relative p-6 rounded-2xl bg-[#020c1b] backdrop-blur-[4px] [contain:layout_style]">
                       <h3 className={`text-2xl font-bold mb-2 flex items-center gap-3 ${index % 2 === 0 ? "md:justify-start" : "md:justify-end"
                         } justify-center`}>
                         <span className={`flex-shrink-0 w-10 h-10 rounded-full bg-gradient-to-br ${step.gradient} flex items-center justify-center text-sm font-extrabold text-white shadow-lg`}>
@@ -135,7 +135,7 @@ export default function FactoryOps() {
                     <div
                       className={`relative w-20 h-20 rounded-full bg-gradient-to-br ${step.gradient} flex items-center justify-center text-white border-2 border-white/20 shadow-2xl`}
                       style={{
-                        boxShadow: `0 0 40px 10px ${step.glowColor}`,
+                        boxShadow: `0 0 25px 5px ${step.glowColor}`,
                       }}
                     >
                       <step.icon className="w-7 h-7" strokeWidth={1.5} />

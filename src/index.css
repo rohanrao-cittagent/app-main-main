@@ -70,11 +70,11 @@
   }
 
   .glass {
-    @apply backdrop-blur-xl bg-white/5 border border-white/10;
+    @apply backdrop-blur-[4px] bg-white/5 border border-white/10;
   }
 
   .glass-dark {
-    @apply backdrop-blur-xl bg-black/40 border border-white/5;
+    @apply backdrop-blur-[4px] bg-black/40 border border-white/5;
   }
 
   .glow-blue {

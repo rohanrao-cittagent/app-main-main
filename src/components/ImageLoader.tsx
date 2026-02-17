@@ -57,7 +57,7 @@ export default function ImageLoader({
             {/* Placeholder */}
             {!isLoaded && !priority && (
                 <div
-                    className={`absolute inset-0 bg-gradient-to-br from-white/5 to-white/10 animate-pulse ${placeholderClassName}`}
+                    className={`absolute inset-0 bg-gradient-to-br from-white/5 to-white/10 ${placeholderClassName}`}
                 />
             )}
 
@@ -70,7 +70,7 @@ export default function ImageLoader({
                     style={style}
                     initial={priority ? { opacity: 1 } : { opacity: 0 }}
                     animate={animate || { opacity: isLoaded ? 1 : 0 }}
-                    transition={transition || { duration: 0.3 }}
+                    transition={transition || { duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                     onLoad={() => setIsLoaded(true)}
                     loading={priority ? "eager" : "lazy"}
                 />

@@ -68,7 +68,7 @@ export default function Footer() {
     >
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-blue-500/10 rounded-full blur-[150px]" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-500/10 rounded-full blur-[100px]" />
       </div>
 
       <div className="section-content relative z-10">
@@ -77,7 +77,7 @@ export default function Footer() {
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="glass-enhanced rounded-3xl p-8 lg:p-12 border border-white/10 mb-16"
+          className="glass-enhanced rounded-3xl p-8 lg:p-12 border border-white/10 mb-16 will-change-transform"
         >
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
@@ -219,7 +219,7 @@ export default function Footer() {
                   src={logo}
                   alt="FactoryOps Logo"
                   priority={true}
-                  className="h-full w-auto object-contain scale-[1.8] origin-center md:origin-left"
+                  className="h-full w-auto object-contain scale-[1.8] origin-center md:origin-left will-change-transform"
                   placeholderClassName="scale-[1.8] origin-center md:origin-left"
                   style={{ filter: 'brightness(1.5)' }}
                 />
@@ -338,7 +338,7 @@ export default function Footer() {
                 <a
                   key={social.name}
                   href={social.href}
-                  className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/60 hover:bg-cyan-500/20 hover:text-cyan-400 transition-all"
+                  className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/60 hover:bg-cyan-500/20 hover:text-cyan-400 transition-[background-color,color]"
                   aria-label={social.name}
                 >
                   <social.icon className="w-5 h-5" />

@@ -58,7 +58,7 @@ export default function TrustedBy() {
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.5 }}
-                            className="absolute inset-0 z-0"
+                            className="absolute inset-0 z-0 will-change-[opacity]"
                         >
                             <div className="absolute inset-0 bg-gradient-to-br from-gray-900/80 to-black/40 z-10" />
                             <ImageLoader

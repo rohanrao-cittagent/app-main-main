@@ -7,8 +7,6 @@ import Hero from './sections/Hero';
 import About from './sections/About';
 import FactoryOps from './sections/FactoryOps';
 import TrustedBy from './sections/TrustedBy';
-import Partners from './sections/Partners';
-import Team from './sections/Team';
 import Footer from './sections/Footer';
 import './App.css';
 
@@ -24,10 +22,10 @@ function App() {
 
     // Initialize Lenis smooth scroll with lerp-based smoothing
     const lenis = new Lenis({
-      lerp: 0.1,
+      lerp: 0.12,
       smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 2,
+      wheelMultiplier: 0.85,
+      touchMultiplier: 1.5,
       infinite: false,
     });
 
@@ -47,20 +45,16 @@ function App() {
     <div className="relative min-h-screen bg-background overflow-x-hidden">
       {/* Animated Background */}
       <div className="fixed inset-0 pointer-events-none z-0">
-        {/* Gradient Orbs */}
-        <div className="absolute top-0 left-1/4 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-[150px] animate-pulse-slow will-change-transform" />
-        <div className="absolute top-1/3 right-1/4 w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-[120px] animate-pulse-slow will-change-transform" style={{ animationDelay: '1s' }} />
-        <div className="absolute bottom-1/4 left-1/3 w-[500px] h-[500px] bg-cyan-400/10 rounded-full blur-[100px] animate-pulse-slow will-change-transform" style={{ animationDelay: '2s' }} />
+        {/* Consolidated Static Gradient Orbs (No Animation) */}
+        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[120px] will-change-transform" />
+        <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[100px] will-change-transform" />
 
-        {/* Grid Pattern */}
+        {/* Simplified Single-Layer Grid */}
         <div
-          className="absolute inset-0 opacity-[0.03]"
+          className="absolute inset-0 opacity-[0.02]"
           style={{
-            backgroundImage: `
-              linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)
-            `,
-            backgroundSize: '50px 50px'
+            backgroundImage: 'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)',
+            backgroundSize: '80px 80px'
           }}
         />
 
@@ -72,13 +66,12 @@ function App() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative z-10"
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 will-change-[opacity]"
           >
             <Navbar />
             <main className="flex flex-col items-center w-full">
               <Hero />
-              <Partners />
               <About />
               <FactoryOps />
               <Suspense fallback={
@@ -96,7 +89,6 @@ function App() {
                 <CustomerReviews />
               </Suspense>
               <TrustedBy />
-              <Team />
             </main>
             <Footer />
           </motion.div>

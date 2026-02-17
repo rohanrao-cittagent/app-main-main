@@ -95,19 +95,7 @@ function FactoryScene() {
         ctx.strokeStyle = 'rgba(0, 212, 255, 0.5)';
         ctx.strokeRect(chimney.x, chimney.y, chimney.w, chimney.h);
 
-        // Smoke particles
-        const smokeCount = 3;
-        for (let j = 0; j < smokeCount; j++) {
-          const smokeY = chimney.y - 10 - ((time * 15 + j * 20) % 60);
-          const smokeX = chimney.x + chimney.w / 2 + Math.sin(time * 1.5 + j + i) * 6;
-          const smokeSize = 3 + ((time * 15 + j * 20) % 60) / 10;
-          const smokeOpacity = 1 - ((time * 15 + j * 20) % 60) / 60;
-
-          ctx.beginPath();
-          ctx.arc(smokeX, smokeY, smokeSize, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(0, 212, 255, ${smokeOpacity * 0.3})`;
-          ctx.fill();
-        }
+        // Smoke particles removed for performance (Phase 6)
       });
 
       // Draw windows with pulsing lights
@@ -124,9 +112,8 @@ function FactoryScene() {
         { x: buildingX + 230, y: buildingY + 80, w: 30, h: 25 },
       ];
 
-      windows.forEach((window, i) => {
-        const pulse = Math.sin(time * 3 + i * 0.5) * 0.3 + 0.7;
-        ctx.fillStyle = `rgba(0, 212, 255, ${pulse * 0.4})`;
+      windows.forEach((window) => {
+        ctx.fillStyle = 'rgba(0, 212, 255, 0.3)';
         ctx.fillRect(window.x, window.y, window.w, window.h);
         ctx.strokeStyle = 'rgba(0, 212, 255, 0.5)';
         ctx.strokeRect(window.x, window.y, window.w, window.h);

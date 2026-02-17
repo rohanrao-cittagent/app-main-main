@@ -60,9 +60,9 @@ function FeatureCard({
         rotateX: 5,
         transition: { duration: 0.3 }
       }}
-      className="group perspective-1000"
+      className="group perspective-1000 will-change-transform"
     >
-      <div className="relative h-full glass-enhanced rounded-2xl p-6 lg:p-8 border border-white/10 hover:border-cyan-400/30 transition-all duration-500">
+      <div className="relative h-full glass-enhanced rounded-2xl p-6 lg:p-8 border border-white/10 hover:border-cyan-400/30 transition-[transform,border-color] duration-300">
         {/* Glow Effect */}
         <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cyan-500/0 to-blue-600/0 group-hover:from-cyan-500/10 group-hover:to-blue-600/10 transition-all duration-500" />
 
@@ -143,9 +143,14 @@ export default function About() {
 
         {/* Bottom Stats */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{
+            duration: 0.5,
+            ease: [0.22, 1, 0.36, 1],
+            delay: 0.6 // Reverted to original delay as 'index' is not defined here.
+          }}
           className="mt-20 lg:mt-24"
         >
           <div className="glass-enhanced rounded-3xl p-8 lg:p-12 border border-white/10">

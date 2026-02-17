@@ -1,8 +1,8 @@
 /* App-specific styles */
 
-/* Smooth scroll behavior */
+/* Technical Requirement: Set to auto to prevent conflict with Lenis JS Scroll Engine */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto !important;
 }
 
 /* Center alignment for all sections */
@@ -47,7 +47,7 @@ section {
   background: linear-gradient(135deg,
       rgba(255, 255, 255, 0.05) 0%,
       rgba(255, 255, 255, 0.02) 100%);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 

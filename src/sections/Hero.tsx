@@ -43,8 +43,8 @@ const ParticleNetwork = memo(function ParticleNetwork() {
       particles = [];
       // Responsive particle count: fewer on mobile
       const isMobile = window.innerWidth < 768;
-      const baseCount = isMobile ? 12 : 30;
-      const count = Math.min(baseCount, Math.floor((canvas.offsetWidth * canvas.offsetHeight) / 25000));
+      const particleCount = isMobile ? 8 : 15;
+      const count = Math.min(particleCount, Math.floor((canvas.offsetWidth * canvas.offsetHeight) / 25000));
       for (let i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * canvas.offsetWidth,
@@ -436,15 +436,7 @@ export default function Hero() {
                         left: `${50 + 45 * Math.cos((angle * Math.PI) / 180)}%`,
                         transform: 'translate(-50%, -50%)',
                       }}
-                      animate={{
-                        scale: [1, 1.2, 1],
-                        opacity: [0.7, 1, 0.7],
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        delay: i * 0.3,
-                      }}
+                      opacity={0.8}
                     />
                   ))}
                 </motion.div>

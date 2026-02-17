@@ -50,12 +50,15 @@ export default function Navbar() {
         {/* Ambient Background Particles Container */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {/* Subtle Gradient Overlay */}
-          {isScrolled && (
-            <div className="absolute inset-0 bg-gradient-to-r from-[#020c1b] via-[#0a192f] to-[#020c1b] opacity-50" />
+          {/* Subtle Gradient Overlay */}
+          {isScrolled ? (
+            <div className="absolute inset-0 bg-[#020c1b] opacity-90" />
+          ) : (
+            <div className="absolute inset-0 bg-gradient-to-b from-[#020c1b] to-transparent" />
           )}
 
-          {/* Floating Nodes Animation */}
-          {[...Array(4)].map((_, i) => (
+          {/* Floating Nodes Animation (Only when header is transparent/top) */}
+          {!isScrolled && [...Array(4)].map((_, i) => (
             <motion.div
               key={i}
               className="absolute w-1 h-1 bg-cyan-400/20 rounded-full blur-[1px] will-change-transform"
@@ -93,16 +96,9 @@ export default function Navbar() {
                   src={logo}
                   alt="FactoryOps Logo"
                   priority={true}
-                  className="h-full w-auto object-contain scale-[3.5] origin-left translate-y-5 -translate-x-12 pointer-events-none"
+                  className="h-full w-auto object-contain scale-[3.5] origin-left translate-y-5 -translate-x-12 pointer-events-none will-change-transform"
                   placeholderClassName="scale-[3.5] origin-left translate-y-5 -translate-x-12"
-                  animate={{
-                    filter: [
-                      "brightness(1.5)",
-                      "brightness(2)",
-                      "brightness(1.5)"
-                    ]
-                  }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  style={{ filter: 'brightness(1.8)' }}
                 />
               </div>
             </motion.a>
